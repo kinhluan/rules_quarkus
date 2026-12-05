@@ -86,6 +86,6 @@ differs between Bazel versions.
 
 - Conventional Commits: `feat:`, `fix:`, `docs:`, `chore(release):`.
 - Add user-visible changes to `CHANGELOG.md` under `[Unreleased]`, and list breaking changes under `### Breaking`.
-- Keep README snippets in sync with `examples/hello-world`. The example is what CI tests.
+- Keep the README installation and quick start in sync with `e2e/consumer`. That module is what CI tests as a user.
 - Never commit company-internal names, ticket IDs, hostnames or measurements from private systems. Examples
   and numbers must come from this repository.
