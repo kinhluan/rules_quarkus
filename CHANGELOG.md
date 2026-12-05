@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/) (pre-1.0: minor 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-05
+
 ### Added
 
 - `e2e/consumer`: a separate Bazel module that uses rules_quarkus as the README says. CI builds it, runs it,
@@ -14,7 +16,7 @@ and the project uses [Semantic Versioning](https://semver.org/) (pre-1.0: minor 
 ### Fixed
 
 - `@rules_quarkus//quarkus:defs.bzl`, the documented entry point, failed to load ("conflicting global
-  declaration of 'quarkus_application'"): it re-assigned loaded names. The examples loaded `quarkus.bzl`
+  declaration of 'quarkus_application'") in 0.3.0 and 0.4.0: it re-assigned loaded names. The examples loaded `quarkus.bzl`
   directly, so CI never loaded it; they now load `defs.bzl`, and `e2e/consumer` loads it as users do.
 
 ### Breaking
@@ -133,7 +135,8 @@ and the project uses [Semantic Versioning](https://semver.org/) (pre-1.0: minor 
 
 - Replaced `native.sh_binary` (removed in Bazel 9); pinned Bazel 7.6.1.
 
-[Unreleased]: https://github.com/kinhluan/rules_quarkus/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/kinhluan/rules_quarkus/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/kinhluan/rules_quarkus/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/kinhluan/rules_quarkus/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/kinhluan/rules_quarkus/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/kinhluan/rules_quarkus/compare/v0.1.0...v0.2.0
