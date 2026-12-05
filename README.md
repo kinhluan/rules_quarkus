@@ -41,11 +41,11 @@ and the rules are plain Starlark you can extend.
 Add to your `MODULE.bazel`:
 
 ```python
-bazel_dep(name = "rules_quarkus", version = "0.5.0")
+bazel_dep(name = "rules_quarkus", version = "0.5.1")
 git_override(
     module_name = "rules_quarkus",
     remote = "https://github.com/kinhluan/rules_quarkus.git",
-    tag = "v0.5.0",  # or: commit = "<sha>" to pin an unreleased revision
+    tag = "v0.5.1",  # or: commit = "<sha>" to pin an unreleased revision
 )
 
 bazel_dep(name = "rules_jvm_external", version = "7.2")

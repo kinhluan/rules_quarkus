@@ -8,7 +8,7 @@ Keep it in sync with the Installation section of README.md.
 
 module(name = "consumer")
 
-bazel_dep(name = "rules_quarkus", version = "0.5.0")
+bazel_dep(name = "rules_quarkus", version = "0.5.1")
 local_path_override(
     module_name = "rules_quarkus",
     path = "../..",

@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/) (pre-1.0: minor 
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-05
+
 ### Changed
 
 - Quarkus 3.40.1.2 → **3.40.2** (includes security fixes) and 4.0.0 → **4.0.1**. Profile pins follow the
@@ -146,7 +148,8 @@ and the project uses [Semantic Versioning](https://semver.org/) (pre-1.0: minor 
 
 - Replaced `native.sh_binary` (removed in Bazel 9); pinned Bazel 7.6.1.
 
-[Unreleased]: https://github.com/kinhluan/rules_quarkus/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/kinhluan/rules_quarkus/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/kinhluan/rules_quarkus/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/kinhluan/rules_quarkus/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/kinhluan/rules_quarkus/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/kinhluan/rules_quarkus/compare/v0.2.0...v0.3.0
