@@ -9,7 +9,8 @@
 
 Bazel rules that build Quarkus applications as fast-jar apps, with augmentation done by a Bazel action.
 Built for **large monorepos with trunk-based development**: augmentation runs in a persistent worker,
-the API is small enough to read in one sitting, and the rules are plain Starlark you can extend.
+every Maven artifact stays in your own `maven.install`, the API is small enough to read in one sitting,
+and the rules are plain Starlark you can extend.
 
 > **Not the BCR `rules_quarkus`.** The module of that name on the Bazel Central Registry is
 > [quarkusio/quarkus-bazel-rules](https://github.com/quarkusio/quarkus-bazel-rules), which has a broader
@@ -102,7 +103,7 @@ quarkus_application(
         "@maven//:io_quarkus_quarkus_core",
         "@maven//:jakarta_inject_jakarta_inject_api",
         "@maven//:jakarta_ws_rs_jakarta_ws_rs_api",
-        "@maven//:jakarta_enterprise_jakarta_enterprise_cdi_api",
+        "@maven//:jakarta_enterprise_jakarta_enterprise_cdi_api",  # Quarkus 4: jakarta_cdi_jakarta_cdi_api
     ],
     runtime_extensions = [
         "@maven//:io_quarkus_quarkus_arc",
@@ -125,8 +126,8 @@ curl http://localhost:8080/hello
 bazel build //:my-app && bazel-bin/my-app   # or run the built launcher directly
 ```
 
-[`examples/hello-world`](examples/hello-world/BUILD.bazel) is the same setup, and CI builds and
-smoke-tests it on every push. When this README and the example disagree, the example is right.
+[`e2e/consumer`](e2e/consumer/BUILD.bazel) is exactly this setup (installation and quick start), and CI
+builds and smoke-tests it on every push. When this README and `e2e/consumer` disagree, `e2e/consumer` is right.
 
 ## How it works
 
