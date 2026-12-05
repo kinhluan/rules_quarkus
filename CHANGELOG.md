@@ -6,6 +6,17 @@ and the project uses [Semantic Versioning](https://semver.org/) (pre-1.0: minor 
 
 ## [Unreleased]
 
+### Changed
+
+- Quarkus 3.40.1.2 → **3.40.2** (includes security fixes) and 4.0.0 → **4.0.1**. Profile pins follow the
+  BOMs: Vert.x 4.5.35 → 4.5.36 and ASM 9.10.1 → 9.11.1 on the 3.x line; the 4.x pins are unchanged.
+- Quarkiverse LangChain4j: 1.13.3 → 1.15.1 on 3.x (built against Quarkus 3.40), 2.0.0.Beta4 → 2.0.0 on 4.x.
+
+### Fixed
+
+- The 3.x line pinned `jakarta.ws.rs:jakarta.ws.rs-api` 4.0.0, while the Quarkus 3.40 BOM uses 3.1.0.
+  The version now comes from the profile (3.1.0 on 3.x, 4.0.0 on 4.x). The README snippet had the same mistake.
+
 ## [0.5.0] - 2026-12-05
 
 ### Added

@@ -23,8 +23,8 @@ and the rules are plain Starlark you can extend.
 |---|---|
 | Compile, augment and run a Quarkus app (fast-jar layout) | ✅ |
 | Augmentation in a persistent worker (JSON protocol) | ✅ |
-| Quarkus 3.40.1.2 LTS | ✅ CI, default |
-| Quarkus 4.0.0 | 🧪 CI, experimental |
+| Quarkus 3.40.2 LTS | ✅ CI, default |
+| Quarkus 4.0.1 | 🧪 CI, experimental |
 | Bazel 7.7.1+, 8.6+, 9 | ✅ CI (7.7.2, 8.8.2 default, 9.3.2) |
 | Java 21, 25 | ✅ CI. The app is compiled for and run on the JDK Bazel selects |
 | `quarkus_library` shared between apps, CDI beans discovered | ✅ |
@@ -54,17 +54,17 @@ maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
 maven.install(
     name = "maven",
     artifacts = [
-        "io.quarkus:quarkus-core:3.40.1.2",
-        "io.quarkus:quarkus-arc:3.40.1.2",
-        "io.quarkus:quarkus-arc-deployment:3.40.1.2",
-        "io.quarkus:quarkus-rest:3.40.1.2",
-        "io.quarkus:quarkus-rest-deployment:3.40.1.2",
-        "io.quarkus:quarkus-vertx-http:3.40.1.2",
-        "io.quarkus:quarkus-vertx-http-deployment:3.40.1.2",
-        "jakarta.ws.rs:jakarta.ws.rs-api:4.0.0",
+        "io.quarkus:quarkus-core:3.40.2",
+        "io.quarkus:quarkus-arc:3.40.2",
+        "io.quarkus:quarkus-arc-deployment:3.40.2",
+        "io.quarkus:quarkus-rest:3.40.2",
+        "io.quarkus:quarkus-rest-deployment:3.40.2",
+        "io.quarkus:quarkus-vertx-http:3.40.2",
+        "io.quarkus:quarkus-vertx-http-deployment:3.40.2",
+        "jakarta.ws.rs:jakarta.ws.rs-api:3.1.0",  # Quarkus 4: 4.0.0
         # Required by the rules_quarkus augmentor, at the same Quarkus version:
-        "io.quarkus:quarkus-bootstrap-core:3.40.1.2",
-        "io.quarkus:quarkus-bootstrap-app-model:3.40.1.2",
+        "io.quarkus:quarkus-bootstrap-core:3.40.2",
+        "io.quarkus:quarkus-bootstrap-app-model:3.40.2",
         "org.jboss.logging:jboss-logging:3.6.3.Final",
     ],
     version_conflict_policy = "pinned",
@@ -169,7 +169,7 @@ Both are short enough to read before you change them.
 This repo's `MODULE.bazel` has one pinned dependency profile per Quarkus line (`_PROFILES`):
 
 ```python
-QUARKUS_LINE = "3"   # 3.40.1.2 LTS (default), or "4" for 4.0.0
+QUARKUS_LINE = "3"   # 3.40.2 LTS (default), or "4" for 4.0.1
 ```
 
 A profile pins the libraries Quarkus is sensitive to (Vert.x, Jandex, ASM, CDI API, Quarkiverse) to the
@@ -249,7 +249,7 @@ reading Java 25 class files depends on the ASM and Jandex versions, not on the J
 |---|---|
 | Bazel | 7.7.1+, 8.6+ or 9, with Bzlmod (required by rules_jvm_external 7). Development uses `.bazelversion` (8.8.2) |
 | Java | 21 or 25 |
-| Quarkus | 3.40.1.2 LTS, or 4.0.0 (experimental) |
+| Quarkus | 3.40.2 LTS, or 4.0.1 (experimental) |
 
 ## More
 

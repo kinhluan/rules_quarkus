@@ -17,7 +17,7 @@ local_path_override(
 bazel_dep(name = "rules_java", version = "9.9.0")
 bazel_dep(name = "rules_jvm_external", version = "7.2")
 
-QUARKUS_VERSION = "3.40.1.2"
+QUARKUS_VERSION = "3.40.2"
 
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
 maven.install(
@@ -30,7 +30,7 @@ maven.install(
         "io.quarkus:quarkus-rest-deployment:%s" % QUARKUS_VERSION,
         "io.quarkus:quarkus-vertx-http:%s" % QUARKUS_VERSION,
         "io.quarkus:quarkus-vertx-http-deployment:%s" % QUARKUS_VERSION,
-        "jakarta.ws.rs:jakarta.ws.rs-api:4.0.0",
+        "jakarta.ws.rs:jakarta.ws.rs-api:3.1.0",
         # Required by the rules_quarkus augmentor, at the same Quarkus version.
         "io.quarkus:quarkus-bootstrap-core:%s" % QUARKUS_VERSION,
         "io.quarkus:quarkus-bootstrap-app-model:%s" % QUARKUS_VERSION,

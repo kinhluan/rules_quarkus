@@ -51,24 +51,26 @@ QUARKUS_LINE = "3"
 # None = not available for that line (the artifacts are left out).
 _PROFILES = {
     "3": {
-        "quarkus": "3.40.1.2",
-        "vertx": "4.5.35",
+        "quarkus": "3.40.2",
+        "vertx": "4.5.36",
         "gizmo": "1.10.1",
         "jandex": "3.6.0",
-        "asm": "9.10.1",
+        "asm": "9.11.1",
+        "jaxrs": "3.1.0",
         "cdi_api": "jakarta.enterprise:jakarta.enterprise.cdi-api:4.1.0",
         "cdi_api_label": "@maven//:jakarta_enterprise_jakarta_enterprise_cdi_api",
         "excluded": [],
         "unleash": "1.15.0",
-        "langchain4j": "1.13.3",
+        "langchain4j": "1.15.1",  # built against Quarkus 3.40.1.1
         "tika": "2.3.2",
     },
     "4": {
-        "quarkus": "4.0.0",
+        "quarkus": "4.0.1",
         "vertx": "5.2.3",
         "gizmo": "1.10.1",
         "jandex": "3.6.1",
         "asm": "9.11.1",
+        "jaxrs": "4.0.0",
         # CDI 5 moved to jakarta.cdi:*. The old jakarta.enterprise coordinates are
         # relocation POMs whose parent relocates to a non-existent
         # jakarta.cdi:jakarta.cdi.parent, which Coursier fails on - so exclude them.
@@ -80,7 +82,7 @@ _PROFILES = {
         ],
         # Latest quarkus-unleash (1.15.0) is built against Quarkus 3.38.
         "unleash": None,
-        "langchain4j": "2.0.0.Beta4",
+        "langchain4j": "2.0.0",  # built against Quarkus 4.0.0
         "tika": "4.0.0",
     },
 }
@@ -207,7 +209,7 @@ maven_dev.install(
         _V["cdi_api"],
         "jakarta.inject:jakarta.inject-api:2.0.1",
         "jakarta.annotation:jakarta.annotation-api:3.0.0",
-        "jakarta.ws.rs:jakarta.ws.rs-api:4.0.0",
+        "jakarta.ws.rs:jakarta.ws.rs-api:%s" % _V["jaxrs"],
 
         # ===========================================
         # JBoss Logging
