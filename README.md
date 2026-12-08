@@ -27,7 +27,8 @@ and the rules are plain Starlark you can extend.
 | Quarkus 4.0.1 | 🧪 CI, experimental |
 | Bazel 7.7.1+, 8.6+, 9 | ✅ CI (7.7.2, 8.8.2 default, 9.3.2) |
 | Java 21, 25 | ✅ CI. The app is compiled for and run on the JDK Bazel selects |
-| `quarkus_library` shared between apps, CDI beans discovered | ✅ |
+| `quarkus_library` shared between apps, CDI beans discovered | ✅ CI ([`examples/monorepo`](examples/monorepo/)) |
+| A change in one app re-augments only that app | ✅ CI ([`examples/monorepo`](examples/monorepo/)) |
 | Remote debugging (`--debug`, JDWP) | ✅ |
 | `@QuarkusTest` as a Bazel test target | ❌ planned |
 | Choosing the Quarkus version from a consumer's `MODULE.bazel` | ❌ planned. Today the line is selected in this repo's `MODULE.bazel` |
@@ -221,7 +222,8 @@ deduplicated. The macro also creates `<name>_lib` (the `java_library`) and `<nam
 ### `quarkus_library`
 
 A `java_library` with `-parameters`. Use it for code shared by several apps:
-`srcs`, `resources`, `deps`, `extensions` (added to `deps`).
+`srcs`, `resources`, `deps`, `extensions` (added to `deps`). Its CDI beans are discovered without a
+`beans.xml`. [`examples/monorepo`](examples/monorepo/) has two apps sharing one library.
 
 ### Running and debugging
 

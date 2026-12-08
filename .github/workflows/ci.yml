@@ -116,6 +116,29 @@ jobs:
         done
         echo "App did not answer within 60s"; cat app.log; exit 1
 
+    - name: Monorepo example - two apps share one library
+      # Both apps inject a CDI bean from libs/greeting; only admin has SmallRye Health.
+      run: |
+        bazel-bin/examples/monorepo/apps/hello/hello > hello.log 2>&1 &
+        bazel-bin/examples/monorepo/apps/admin/admin > admin.log 2>&1 &
+        trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+        for i in $(seq 1 60); do
+          if curl -sf localhost:8082/hello/ci >/dev/null && curl -sf localhost:8083/q/health/ready >/dev/null; then
+            curl -sf localhost:8082/hello/ci | grep -q "from hello"
+            curl -sf localhost:8083/admin | grep -q "from admin"
+            curl -sf localhost:8083/q/health/ready | grep -q '"greeting"'
+            echo "hello and admin answer; admin is ready"
+            exit 0
+          fi
+          sleep 1
+        done
+        echo "Apps did not answer within 60s"; cat hello.log admin.log; exit 1
+
+    - name: Monorepo example - incremental builds
+      # A change in one app re-augments only that app; a body-only change in the shared
+      # library re-augments both apps and recompiles neither.
+      run: examples/monorepo/check_incremental.sh
+
   e2e-consumer:
     # rules_quarkus as a dependency of another module, installed the way README.md says.
     # Only here can we see what a consumer sees: e.g. Maven artifacts leaking into its @maven.
