@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/) (pre-1.0: minor 
 
 ## [Unreleased]
 
+### Added
+
+- `examples/monorepo`: two apps sharing a `quarkus_library` with a CDI bean, with different extensions per
+  app. CI runs both, and `check_incremental.sh` checks that a change in one app re-augments only that app,
+  and that a body-only change in the shared library recompiles no app.
+
 ## [0.5.1] - 2026-12-05
 
 ### Changed

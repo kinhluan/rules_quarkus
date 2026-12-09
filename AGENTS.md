@@ -20,7 +20,7 @@ configurable one.
 | `quarkus/quarkus_runner.bzl` | Bash launcher: resolves the app from runfiles and runs `QuarkusEntryPoint` on `lib/boot/*`. |
 | `tools/src/main/java/io/quarkus/bazel/bootstrap/` | The augmentor (Java). Entry is `BootstrapAugmentor`, worker loop in `WorkerLoop`. |
 | `tools/src/test/` | JUnit 5 tests (`java_test_suite` from contrib_rules_jvm, a dev dependency). |
-| `examples/` | `hello-world` and `demo-extensions`. These are the integration tests. |
+| `examples/` | `hello-world`, `demo-extensions` and `monorepo` (two apps, one shared library, `check_incremental.sh`). These are the integration tests. |
 | `e2e/consumer/` | A separate Bazel module that depends on rules_quarkus as users do (`local_path_override`). Ignored by the root workspace (`.bazelignore`); build it from its own directory. |
 | `examples/quarkus_line.bzl` | Repo rule exposing per-line labels, e.g. `@quarkus_line//:cdi_api`. |
 | `MODULE.bazel` | Pinned Maven deps. `_PROFILES` holds one profile per Quarkus line, picked by `QUARKUS_LINE`. |

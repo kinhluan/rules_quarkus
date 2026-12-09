@@ -1,0 +1,11 @@
+load("//quarkus:defs.bzl", "quarkus_library")
+
+# Shared code, used by every app under apps/. Its CDI beans are discovered by each app's
+# augmentation (the augmentor indexes internal Bazel JARs), so it needs no beans.xml.
+quarkus_library(
+    name = "greeting",
+    srcs = glob(["src/main/java/**/*.java"]),
+    # Monorepo boundary: only the apps of this example may depend on it.
+    visibility = ["//examples/monorepo/apps:__subpackages__"],
+    deps = ["@quarkus_line//:cdi_api"],
+)
