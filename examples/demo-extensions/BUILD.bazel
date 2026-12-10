@@ -16,6 +16,16 @@ quarkus_application(
         # Tier 4: Observability
         "@maven//:io_quarkus_quarkus_smallrye_health_deployment",
         "@maven//:io_quarkus_quarkus_micrometer_registry_prometheus_deployment",
+
+        # Tier 6: no external service needed (com.example.ext, called in CI)
+        "@maven//:io_quarkus_quarkus_cache_deployment",
+        "@maven//:io_quarkus_quarkus_config_yaml_deployment",
+        "@maven//:io_quarkus_quarkus_hibernate_validator_deployment",
+        "@maven//:io_quarkus_quarkus_opentelemetry_deployment",
+        "@maven//:io_quarkus_quarkus_rest_client_jackson_deployment",
+        "@maven//:io_quarkus_quarkus_scheduler_deployment",
+        "@maven//:io_quarkus_quarkus_smallrye_fault_tolerance_deployment",
+        "@maven//:io_quarkus_quarkus_smallrye_openapi_deployment",
     ],
     jvm_flags = [
         "-Xmx512m",
@@ -39,6 +49,16 @@ quarkus_application(
         # Tier 4: Observability
         "@maven//:io_quarkus_quarkus_smallrye_health",
         "@maven//:io_quarkus_quarkus_micrometer_registry_prometheus",
+
+        # Tier 6: no external service needed (com.example.ext, called in CI)
+        "@maven//:io_quarkus_quarkus_cache",
+        "@maven//:io_quarkus_quarkus_config_yaml",
+        "@maven//:io_quarkus_quarkus_hibernate_validator",
+        "@maven//:io_quarkus_quarkus_opentelemetry",
+        "@maven//:io_quarkus_quarkus_rest_client_jackson",
+        "@maven//:io_quarkus_quarkus_scheduler",
+        "@maven//:io_quarkus_quarkus_smallrye_fault_tolerance",
+        "@maven//:io_quarkus_quarkus_smallrye_openapi",
     ],
 
     # Compile-time dependencies (APIs only)
@@ -60,5 +80,13 @@ quarkus_application(
 
         # Jackson annotations (same artifact for Jackson 2 and 3)
         "@maven//:com_fasterxml_jackson_core_jackson_annotations",
+
+        # Tier 6 APIs
+        "@maven//:io_opentelemetry_opentelemetry_api",
+        "@maven//:io_quarkus_quarkus_scheduler_api",
+        "@maven//:jakarta_validation_jakarta_validation_api",
+        "@maven//:org_eclipse_microprofile_config_microprofile_config_api",
+        "@maven//:org_eclipse_microprofile_fault_tolerance_microprofile_fault_tolerance_api",
+        "@maven//:org_eclipse_microprofile_rest_client_microprofile_rest_client_api",
     ],
 )

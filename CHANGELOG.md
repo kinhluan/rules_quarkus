@@ -11,6 +11,11 @@ and the project uses [Semantic Versioning](https://semver.org/) (pre-1.0: minor 
 - `examples/monorepo`: two apps sharing a `quarkus_library` with a CDI bean, with different extensions per
   app. CI runs both, and `check_incremental.sh` checks that a change in one app re-augments only that app,
   and that a body-only change in the shared library recompiles no app.
+- Extensions tested in CI, each with an endpoint that `examples/demo-extensions/smoke.sh` calls:
+  `quarkus-hibernate-validator`, `quarkus-smallrye-openapi`, `quarkus-rest-client-jackson`, `quarkus-scheduler`,
+  `quarkus-cache`, `quarkus-smallrye-fault-tolerance`, `quarkus-config-yaml` and `quarkus-opentelemetry`.
+- `examples/augment-only`: Kafka, RabbitMQ, gRPC, reactive MySQL/Oracle and Redis are now augmented in CI.
+  The app is built but not run, since running it needs those services.
 
 ## [0.5.1] - 2026-12-05
 

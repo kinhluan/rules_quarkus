@@ -116,6 +116,11 @@ jobs:
         done
         echo "App did not answer within 60s"; cat app.log; exit 1
 
+    - name: Smoke-run demo-extensions
+      # One endpoint per extension that needs no external service (com.example.ext).
+      # examples/augment-only, built by "Test All Targets", covers those that do.
+      run: examples/demo-extensions/smoke.sh
+
     - name: Monorepo example - two apps share one library
       # Both apps inject a CDI bean from libs/greeting; only admin has SmallRye Health.
       run: |

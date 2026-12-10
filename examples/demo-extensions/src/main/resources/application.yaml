@@ -1,0 +1,3 @@
+# Read by quarkus-config-yaml. application.properties holds the rest of the configuration.
+demo:
+  source: application.yaml
