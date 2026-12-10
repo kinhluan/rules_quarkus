@@ -10,19 +10,22 @@ aliases instead:
 """
 
 def _quarkus_line_impl(rctx):
-    rctx.file("BUILD.bazel", """\
+    rctx.file("BUILD.bazel", "".join([
+        """\
 alias(
-    name = "cdi_api",
-    actual = "{cdi_api}",
+    name = "{name}",
+    actual = "{actual}",
     visibility = ["//visibility:public"],
 )
-""".format(cdi_api = rctx.attr.cdi_api))
+""".format(name = name, actual = actual)
+        for name, actual in sorted(rctx.attr.aliases.items())
+    ]))
     rctx.file("defs.bzl", 'QUARKUS_LINE = "{}"\n'.format(rctx.attr.line))
 
 quarkus_line = repository_rule(
     implementation = _quarkus_line_impl,
     attrs = {
-        "cdi_api": attr.string(mandatory = True, doc = "Label of the Jakarta CDI API target"),
+        "aliases": attr.string_dict(mandatory = True, doc = "Alias name -> label of the actual target"),
         "line": attr.string(mandatory = True, doc = "Selected Quarkus line"),
     },
 )

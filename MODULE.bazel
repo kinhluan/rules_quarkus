@@ -59,6 +59,7 @@ _PROFILES = {
         "jaxrs": "3.1.0",
         "cdi_api": "jakarta.enterprise:jakarta.enterprise.cdi-api:4.1.0",
         "cdi_api_label": "@maven//:jakarta_enterprise_jakarta_enterprise_cdi_api",
+        "cache_api_label": "@maven//:io_quarkus_quarkus_cache",
         "excluded": [],
         "unleash": "1.15.0",
         "langchain4j": "1.15.1",  # built against Quarkus 3.40.1.1
@@ -76,6 +77,8 @@ _PROFILES = {
         # jakarta.cdi:jakarta.cdi.parent, which Coursier fails on - so exclude them.
         "cdi_api": "jakarta.cdi:jakarta.cdi-api:5.0.0",
         "cdi_api_label": "@maven//:jakarta_cdi_jakarta_cdi_api",
+        # @CacheResult moved from quarkus-cache to the new quarkus-cache-api.
+        "cache_api_label": "@maven//:io_quarkus_quarkus_cache_api",
         "excluded": [
             "jakarta.enterprise:jakarta.enterprise.cdi-api",
             "jakarta.enterprise:jakarta.enterprise.lang-model",
@@ -260,6 +263,11 @@ maven_dev.install(
     ] + _UNLEASH_ARTIFACTS,
     excluded_artifacts = [
         "asm:asm",
+        # Native protoc binaries (.exe, one per platform) used by quarkus-grpc-codegen to generate
+        # code from .proto files during a Maven/Gradle build. They are not JARs, so jvm_import
+        # can't import them. Under Bazel, generate gRPC code with rules_proto instead.
+        "com.google.protobuf:protoc",
+        "io.grpc:protoc-gen-grpc-java",
     ] + _V["excluded"],
     fail_if_repin_required = False,
     fetch_sources = True,
@@ -504,6 +512,9 @@ quarkus_line = use_repo_rule("//examples:quarkus_line.bzl", "quarkus_line")
 
 quarkus_line(
     name = "quarkus_line",
-    cdi_api = _V["cdi_api_label"],
+    aliases = {
+        "cache_api": _V["cache_api_label"],
+        "cdi_api": _V["cdi_api_label"],
+    },
     line = QUARKUS_LINE,
 )

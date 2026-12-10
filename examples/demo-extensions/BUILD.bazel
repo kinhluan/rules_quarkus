@@ -82,6 +82,7 @@ quarkus_application(
         "@maven//:com_fasterxml_jackson_core_jackson_annotations",
 
         # Tier 6 APIs
+        "@quarkus_line//:cache_api",  # @CacheResult: quarkus-cache on 3.x, quarkus-cache-api on 4.x
         "@maven//:io_opentelemetry_opentelemetry_api",
         "@maven//:io_quarkus_quarkus_scheduler_api",
         "@maven//:jakarta_validation_jakarta_validation_api",
