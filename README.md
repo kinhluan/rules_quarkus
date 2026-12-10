@@ -200,7 +200,11 @@ This table shows what is tested and what is only pinned:
 
 [`examples/demo-extensions/smoke.sh`](examples/demo-extensions/smoke.sh) calls one endpoint per extension.
 [`examples/augment-only`](examples/augment-only/) is built but never run: augmentation needs no broker or
-database, so it still checks that those extensions' build steps work under Bazel. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
+database, so it still checks that those extensions' build steps work under Bazel.
+
+**gRPC:** `quarkus-grpc` depends on native `protoc` binaries, which `rules_jvm_external` can't import.
+Add `"com.google.protobuf:protoc"` and `"io.grpc:protoc-gen-grpc-java"` to `excluded_artifacts` in your
+`maven.install`, and generate gRPC code from `.proto` files with `rules_proto`. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
 
 ## API
 

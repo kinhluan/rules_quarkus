@@ -17,6 +17,14 @@ and the project uses [Semantic Versioning](https://semver.org/) (pre-1.0: minor 
 - `examples/augment-only`: Kafka, RabbitMQ, gRPC, reactive MySQL/Oracle and Redis are now augmented in CI.
   The app is built but not run, since running it needs those services.
 
+### Fixed
+
+- **Extension capabilities were not registered** in the application model, so build steps that check
+  one skipped silently. For example, SmallRye OpenAPI listed no REST endpoint, Hibernate Validator didn't
+  validate REST parameters, and Quarkus REST warned that no JSON extension was present even with
+  `quarkus-rest-jackson`. The augmentor now reads `provides-capabilities` and `requires-capabilities`
+  from each extension, as Quarkus' Maven and Gradle resolvers do.
+
 ## [0.5.1] - 2026-12-05
 
 ### Changed
