@@ -27,6 +27,7 @@ check() { # check <extension> <expected substring> <curl args...>
     echo "ok: $name"
   else
     echo "FAIL: $name: expected '$expected' in: $body"
+    echo "  response: $(curl -s -o /dev/null -w 'HTTP %{http_code}, %{content_type}' "$@" || true)"
     failed=1
   fi
 }
@@ -35,7 +36,7 @@ json=(-H 'Content-Type: application/json')
 check hibernate-validator '"hello":"ci"' "${json[@]}" -d '{"name":"ci"}' "$BASE/api/ext/validate"
 check "hibernate-validator (blank name -> 400)" 400 -o /dev/null -w '%{http_code}' "${json[@]}" -d '{"name":""}' "$BASE/api/ext/validate"
 check smallrye-fault-tolerance '"answer":"fallback"' "$BASE/api/ext/fallback"
-check rest-client-jackson 'Hello from Quarkus Extensions Demo' "$BASE/api/ext/rest-client"
+check rest-client-jackson '"viaRestClient":"application.yaml"' "$BASE/api/ext/rest-client"
 check config-yaml '"source":"application.yaml"' "$BASE/api/ext/config"
 check opentelemetry '"valid":true' "$BASE/api/ext/trace"
 check smallrye-openapi '/api/ext/validate' "$BASE/q/openapi"

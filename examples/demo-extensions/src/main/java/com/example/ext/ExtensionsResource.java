@@ -67,11 +67,11 @@ public class ExtensionsResource {
         return Map.of("answer", flaky.call());
     }
 
-    /** quarkus-rest-client-jackson: calls this application's own /hello over HTTP. */
+    /** quarkus-rest-client-jackson: calls this application's own /api/ext/config over HTTP. */
     @GET
     @Path("/rest-client")
     public Map<String, String> restClient() {
-        return Map.of("self", self.hello());
+        return Map.of("viaRestClient", self.config().get("source"));
     }
 
     /** quarkus-config-yaml: the value is only set in application.yaml. */
