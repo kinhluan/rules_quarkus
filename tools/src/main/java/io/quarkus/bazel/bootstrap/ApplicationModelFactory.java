@@ -2,6 +2,7 @@ package io.quarkus.bazel.bootstrap;
 
 import io.quarkus.bootstrap.model.ApplicationModel;
 import io.quarkus.bootstrap.model.ApplicationModelBuilder;
+import io.quarkus.bootstrap.model.CapabilityContract;
 import io.quarkus.maven.dependency.DependencyFlags;
 import io.quarkus.maven.dependency.ResolvedDependencyBuilder;
 import io.quarkus.paths.PathList;
@@ -43,6 +44,7 @@ public class ApplicationModelFactory {
         for (ExtensionInfo ext : extensions) {
             extensionArtifactIds.add(ext.getArtifactId());
         }
+        registerCapabilities(builder, extensions);
 
         // 4. Add runtime dependencies (flagged for both runtime and deployment)
         // Quarkus needs to see ALL JARs in the model
@@ -50,6 +52,24 @@ public class ApplicationModelFactory {
         addAllDependencies(builder, config.getRuntimeJars(), config.getDeploymentJars(), extensionArtifactIds);
 
         return builder.build();
+    }
+
+    /**
+     * Registers the capabilities each extension declares (provides-capabilities and
+     * requires-capabilities in META-INF/quarkus-extension.properties), as Quarkus' Maven and
+     * Gradle resolvers do. Without them, build steps that check a capability silently skip:
+     * SmallRye OpenAPI finds no REST endpoint, Hibernate Validator doesn't validate REST
+     * parameters, and Quarkus REST reports that no JSON extension is present.
+     */
+    static void registerCapabilities(ApplicationModelBuilder builder, List<ExtensionInfo> extensions) {
+        for (ExtensionInfo ext : extensions) {
+            String provides = ext.getProperties().getProperty("provides-capabilities");
+            String requires = ext.getProperties().getProperty("requires-capabilities");
+            if (provides != null || requires != null) {
+                builder.addExtensionCapabilities(CapabilityContract.of(
+                    ext.getGroupId() + ":" + ext.getArtifactId() + ":" + ext.getVersion(), provides, requires));
+            }
+        }
     }
 
     private static void setApplicationArtifact(ApplicationModelBuilder builder, AugmentationConfig config) {

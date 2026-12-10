@@ -20,7 +20,7 @@ configurable one.
 | `quarkus/quarkus_runner.bzl` | Bash launcher: resolves the app from runfiles and runs `QuarkusEntryPoint` on `lib/boot/*`. |
 | `tools/src/main/java/io/quarkus/bazel/bootstrap/` | The augmentor (Java). Entry is `BootstrapAugmentor`, worker loop in `WorkerLoop`. |
 | `tools/src/test/` | JUnit 5 tests (`java_test_suite` from contrib_rules_jvm, a dev dependency). |
-| `examples/` | `hello-world`, `demo-extensions` and `monorepo` (two apps, one shared library, `check_incremental.sh`). These are the integration tests. |
+| `examples/` | `hello-world`, `demo-extensions` (`smoke.sh`), `augment-only` and `monorepo` (two apps, one shared library, `check_incremental.sh`). These are the integration tests. |
 | `e2e/consumer/` | A separate Bazel module that depends on rules_quarkus as users do (`local_path_override`). Ignored by the root workspace (`.bazelignore`); build it from its own directory. |
 | `examples/quarkus_line.bzl` | Repo rule exposing per-line labels, e.g. `@quarkus_line//:cdi_api`. |
 | `MODULE.bazel` | Pinned Maven deps. `_PROFILES` holds one profile per Quarkus line, picked by `QUARKUS_LINE`. |
@@ -72,9 +72,10 @@ differs between Bazel versions.
 
 1. Add the runtime artifact and its `-deployment` artifact to `maven.install` in `MODULE.bazel`.
    Quarkiverse versions go in `_PROFILES`.
-2. Use it in `examples/demo-extensions` with an endpoint that exercises it.
-3. Run `bazel test //...` and `bazel run //examples/demo-extensions` on every line.
-4. Move it to "Augmented in CI" in the README's extension table.
+2. If it runs without an external service: add an endpoint to `examples/demo-extensions` (`com.example.ext`)
+   and a check to `examples/demo-extensions/smoke.sh`. Otherwise add it to `examples/augment-only`.
+3. Run `bazel test //...` and `examples/demo-extensions/smoke.sh` on every line.
+4. Update the README's extension table.
 
 ## Adding a Quarkus line
 

@@ -1,6 +1,7 @@
 package io.quarkus.bazel.bootstrap;
 
 import java.nio.file.Path;
+import java.util.Properties;
 
 /**
  * Information about a detected Quarkus extension.
@@ -13,12 +14,19 @@ public class ExtensionInfo {
     private final String groupId;
     private final String artifactId;
     private final String version;
+    private final Properties properties;
 
-    public ExtensionInfo(Path jarPath, String groupId, String artifactId, String version) {
+    public ExtensionInfo(Path jarPath, String groupId, String artifactId, String version, Properties properties) {
         this.jarPath = jarPath;
         this.groupId = groupId;
         this.artifactId = artifactId;
         this.version = version;
+        this.properties = properties;
+    }
+
+    /** The extension descriptor: capabilities, parent-first and excluded artifacts, ... */
+    public Properties getProperties() {
+        return properties;
     }
 
     public Path getJarPath() {

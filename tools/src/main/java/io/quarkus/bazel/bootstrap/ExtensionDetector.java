@@ -71,7 +71,7 @@ public class ExtensionDetector {
         String artifactId = coords != null ? coords.artifactId() : props.getProperty("artifactId", "unknown");
         String version   = coords != null ? coords.version()   : props.getProperty("version", "unknown");
 
-        return new ExtensionInfo(jarPath, groupId, artifactId, version);
+        return new ExtensionInfo(jarPath, groupId, artifactId, version, props);
     }
 
 }

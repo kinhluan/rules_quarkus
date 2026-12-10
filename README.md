@@ -186,17 +186,25 @@ workspace, pin your Quarkus version in your own `maven.install`.
 Any Quarkus extension should work once its runtime and `-deployment` artifacts are on the classpath.
 This table shows what is tested and what is only pinned:
 
-| Extension | In `MODULE.bazel` | Augmented in CI |
+| Extension | Augmented in CI | Called in CI |
 |---|---|---|
-| `quarkus-arc`, `quarkus-rest`, `quarkus-vertx-http` | ✅ | ✅ hello-world, demo-extensions |
-| `quarkus-rest-jackson`, `quarkus-mutiny` | ✅ | ✅ demo-extensions |
-| `quarkus-smallrye-health`, `quarkus-micrometer-registry-prometheus` | ✅ | ✅ demo-extensions |
-| `quarkus-reactive-oracle-client`, `quarkus-reactive-mysql-client`, `quarkus-redis-client` | ✅ | ❌ |
-| `quarkus-messaging-kafka`, `quarkus-messaging-rabbitmq`, `quarkus-grpc` | ✅ | ❌ |
-| Quarkiverse: `quarkus-unleash`, `quarkus-langchain4j-*`, `quarkus-tika` | ✅ (versions per line) | ❌ |
+| `quarkus-arc`, `quarkus-rest`, `quarkus-vertx-http` | ✅ | ✅ hello-world, monorepo |
+| `quarkus-rest-jackson` | ✅ demo-extensions | ✅ demo-extensions (every `/api/ext` response) |
+| `quarkus-mutiny`, `quarkus-micrometer-registry-prometheus` | ✅ demo-extensions | ❌ |
+| `quarkus-smallrye-health` | ✅ | ✅ monorepo |
+| `quarkus-hibernate-validator`, `quarkus-smallrye-openapi`, `quarkus-rest-client-jackson` | ✅ demo-extensions | ✅ demo-extensions |
+| `quarkus-scheduler`, `quarkus-cache`, `quarkus-smallrye-fault-tolerance`, `quarkus-config-yaml`, `quarkus-opentelemetry` | ✅ demo-extensions | ✅ demo-extensions |
+| `quarkus-messaging-kafka`, `quarkus-messaging-rabbitmq`, `quarkus-grpc` | ✅ augment-only | ❌ needs a broker or peer |
+| `quarkus-reactive-mysql-client`, `quarkus-reactive-oracle-client`, `quarkus-redis-client` | ✅ augment-only | ❌ needs a database |
+| Quarkiverse: `quarkus-unleash`, `quarkus-langchain4j-*`, `quarkus-tika` | ❌ only pinned (versions per line) | ❌ |
 
-Adding an extension to [`examples/demo-extensions`](examples/demo-extensions/) moves it to the right-hand
-column. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
+[`examples/demo-extensions/smoke.sh`](examples/demo-extensions/smoke.sh) calls one endpoint per extension.
+[`examples/augment-only`](examples/augment-only/) is built but never run: augmentation needs no broker or
+database, so it still checks that those extensions' build steps work under Bazel.
+
+**gRPC:** `quarkus-grpc` depends on native `protoc` binaries, which `rules_jvm_external` can't import.
+Add `"com.google.protobuf:protoc"` and `"io.grpc:protoc-gen-grpc-java"` to `excluded_artifacts` in your
+`maven.install`, and generate gRPC code from `.proto` files with `rules_proto`. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
 
 ## API
 
